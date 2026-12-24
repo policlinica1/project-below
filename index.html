@@ -24,5 +24,10 @@
 <script>
 (()=>{const b=document.getElementById('fullscreen');const label=()=>{b.textContent=document.fullscreenElement?'⛶ ВЫЙТИ ИЗ FULLSCREEN':'⛶ ВО ВЕСЬ ЭКРАН'};b.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen({navigationUI:'hide'})}else{b.textContent='НЕТ ПОДДЕРЖКИ — МЕНЮ БРАУЗЕРА ⋮';return}label()}catch(e){b.textContent='ОТКРОЙТЕ МЕНЮ БРАУЗЕРА ⋮';console.warn('Fullscreen unavailable:',e)}});document.addEventListener('fullscreenchange',label);})();
 </script>
-<script type="module" src="./src/main.js"></script>
+<script type="module">
+const intro=document.getElementById("intro");
+const panel=intro.querySelector(".panel");
+const showBootError=(message)=>{intro.classList.remove("hidden");panel.innerHTML='<div class="eyebrow">ОШИБКА ЗАПУСКА</div><h2>НЕ УДАЛОСЬ ЗАГРУЗИТЬ ИГРУ</h2><p>Проверьте интернет-соединение и обновите страницу. Подробность: '+String(message).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</p><button class="start" onclick="location.reload()">ПОВТОРИТЬ ЗАГРУЗКУ</button>'};
+import("./src/main.js").catch(error=>{console.error("PROJECT: BELOW boot error",error);showBootError(error?.message||error)});
+</script>
 </body></html>
