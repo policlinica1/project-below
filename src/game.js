@@ -23,6 +23,7 @@ export function startGame(){
  function togglePause(){if(!state.started||state.finished)return;state.paused=!state.paused;$("pauseScreen").classList.toggle("hidden",!state.paused)}
  function update(dt){
   if(!state.started||state.paused||state.finished)return;
+  updateWaypoint(performance.now());
   const forward=new THREE.Vector3(-Math.sin(camera.rotation.y),0,-Math.cos(camera.rotation.y)),right=new THREE.Vector3(Math.cos(camera.rotation.y),0,-Math.sin(camera.rotation.y));
   const velocity=forward.multiplyScalar(-controls.move.y).add(right.multiplyScalar(controls.move.x));if(velocity.length()>1)velocity.normalize();
   const speed=4.4*dt,nx=camera.position.x+velocity.x*speed,nz=camera.position.z+velocity.z*speed;
