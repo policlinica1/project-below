@@ -34,6 +34,7 @@ export function startGame(){
  }
  function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.04);update(dt);renderer.render(scene,camera)}
  $("begin").addEventListener("click",()=>{state.started=true;$("intro").classList.add("hidden");hint("СМЕНА НАЧАЛАСЬ. ПРОВЕРЬТЕ СЕКТОР A")},{once:true});
+ window.addEventListener("below-start",()=>{state.started=true;hint("СМЕНА НАЧАЛАСЬ. ПРОВЕРЬТЕ СЕКТОР A")},{once:true});
  $("resume").addEventListener("click",()=>{state.paused=false;$("pauseScreen").classList.add("hidden")});
  $("again").addEventListener("click",()=>location.reload());
  addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))});
