@@ -1,0 +1,2 @@
+import {startGame} from "./game.js";
+try{startGame()}catch(error){console.error("PROJECT: BELOW failed to initialize:",error);const intro=document.getElementById("intro");intro.classList.remove("hidden");intro.querySelector(".panel").innerHTML='<div class="eyebrow">ОШИБКА СИСТЕМЫ</div><h2>НЕ УДАЛОСЬ ЗАПУСТИТЬ ОБЪЕКТ 09</h2><p>Проверьте поддержку WebGL и подключение к интернету, затем обновите страницу.</p><p style="font-size:10px;color:#65737a">'+String(error.message||error)+'</p>'}
