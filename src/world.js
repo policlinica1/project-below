@@ -16,7 +16,7 @@ export function createWorld(){
  box(.4,3.5,42,-9,1.55,-10,wall);box(.4,3.5,42,9,1.55,-10,wall);
  for(let z=9;z>-31;z-=4){box(18,.12,.12,0,3.08,z,metal,false);point(0,2.85,z,0xb8c8ce,.72,10)}
  box(28,.3,18,0,-.18,-39,floor,false);box(28,.3,18,0,3.3,-39,wall,false);
- box(28,3.5,.4,0,1.55,-48,wall);box(5,3.5,.4,-11.5,1.55,-30,wall);box(5,3.5,.4,11.5,1.55,-30,wall);
+ box(12,3.5,.4,-8,1.55,-48,wall);box(12,3.5,.4,8,1.55,-48,wall);box(5,3.5,.4,-11.5,1.55,-30,wall);box(5,3.5,.4,11.5,1.55,-30,wall);
  box(.4,3.5,12,-5,1.55,-38,wall);box(.4,3.5,12,5,1.55,-38,wall);
  for(let z=3;z>-27;z-=8){box(1.3,1.2,.7,-6.8,.6,z,metal,false);box(.12,1.4,.12,-6.8,1.4,z,warning,false)}
  box(2.4,1.1,1.1,6.8,.55,-13,metal,false);box(2.4,.12,1.1,6.8,1.15,-13,warning,false);
