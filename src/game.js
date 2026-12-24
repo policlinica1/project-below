@@ -23,7 +23,7 @@ export function startGame(){
   if(!state.started||state.paused||state.finished)return;
   const forward=new THREE.Vector3(-Math.sin(camera.rotation.y),0,-Math.cos(camera.rotation.y)),right=new THREE.Vector3(Math.cos(camera.rotation.y),0,-Math.sin(camera.rotation.y));
   const velocity=forward.multiplyScalar(-controls.move.y).add(right.multiplyScalar(controls.move.x));if(velocity.length()>1)velocity.normalize();
-  const speed=2.65*dt,nx=camera.position.x+velocity.x*speed,nz=camera.position.z+velocity.z*speed;
+  const speed=4.4*dt,nx=camera.position.x+velocity.x*speed,nz=camera.position.z+velocity.z*speed;
   if(!collides(solids,nx,camera.position.z))camera.position.x=nx;if(!collides(solids,camera.position.x,nz))camera.position.z=nz;
   controls.applyRotation();
   if(state.flashOn){state.battery=Math.max(0,state.battery-dt*.12);if(state.battery===0){state.flashOn=false;flashlight.intensity=0;$("flash").innerHTML="СВЕТ<br><small>OFF</small>";hint("БАТАРЕЯ ФОНАРЯ РАЗРЯЖЕНА")}}
