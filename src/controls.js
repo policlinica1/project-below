@@ -7,7 +7,7 @@ export function createControls({camera,canvas,onUse,onFlash,onPause}){
  function updateStick(e){
   const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   let dx=e.clientX-cx,dy=e.clientY-cy;
-  const len=Math.hypot(dx,dy),max=Math.max(1,Math.min(r.width,r.height)*.34);
+  const len=Math.hypot(dx,dy),max=Math.max(1,Math.min(r.width,r.height)*.40);
   if(len>max){dx=dx/len*max;dy=dy/len*max}
   stick.style.transform="translate("+dx+"px,"+dy+"px)";
   move.x=dx/max;move.y=dy/max;
@@ -31,8 +31,8 @@ export function createControls({camera,canvas,onUse,onFlash,onPause}){
   if(e.pointerId!==lookId)return;
   const dx=e.clientX-lastX,dy=e.clientY-lastY;
   lastX=e.clientX;lastY=e.clientY;
-  yaw-=dx*.0042;
-  pitch=Math.max(-1.22,Math.min(1.22,pitch-dy*.0035));
+  yaw-=dx*.009;
+  pitch=Math.max(-1.22,Math.min(1.22,pitch-dy*.007));
  }
  function lookUp(e){if(e.pointerId===lookId)lookId=null}
  document.addEventListener("pointerdown",lookDown,{passive:false});
